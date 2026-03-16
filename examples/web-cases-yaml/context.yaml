@@ -1,0 +1,58 @@
+session_reuse: False #复用 打开一次浏览器即可
+key_dir: ./HAT/key_dir
+_浏览器:
+#  grid_url: "http://192.168.1.102:4444/wd/hub"  #远程地址 grid 分布式执行
+#  driver_path: D:\Python\Python39\geckodriver.exe #驱动路径 可以不写
+#  driver_path: D:\Python\Python39\chromedriver.exe #驱动路径 可以不写
+  capability:
+      "browserName": "chrome"
+#  options:
+#    args:
+#      - "--headless"
+
+_数据库:
+  mysql001:
+    host: shop-xo.hctestedu.com
+    port: 3306
+    user: api_test
+    password: Aa9999!
+    db: novel-plus
+  mysql002:
+    host: shop-xo.hctestedu.com
+    port: 3306
+    user: api_test
+    password: Aa9999!
+    db: shop-xo
+
+#专门放项目经常要变化的数据
+_WEB页面元素:
+  手机号_输入框:
+    定位方式: id
+    目标对象: txtUName
+  密码_输入框:
+    定位方式: id
+    目标对象: txtPassword
+  登陆按钮:
+    定位方式: id
+    目标对象: btnLogin
+  登陆成功_实际结果:
+    定位方式: xpath
+    目标对象: //*[@id="headerUserInfo"]/span/a[1]
+
+
+#===============搜索页面元素
+  搜索_输入框:
+    定位方式: id
+    目标对象: searchKey
+
+  搜索按钮:
+    定位方式: id
+    目标对象: btnSearch
+
+  获取书名值:
+    定位方式: xpath
+    目标对象: //*[@id="bookList"]/tr[1]/td[3]/a
+
+
+
+#==============注册作者的页面元素定位
